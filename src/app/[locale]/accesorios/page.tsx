@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AccessoriesCardGrid } from "@/components/pages/cables/AccessoriesCardGrid";
 import { CablesHero } from "@/components/pages/cables/CablesHero";
 import { CablesIncludedSection } from "@/components/pages/cables/CablesIncludedSection";
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AccessoriesPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   // Sin cables a la venta solo queda la columna: el listado manda a ella, y
   // vuelve solo cuando un cable deja de estar `hidden`.
   if (getCableProducts().length === 0) {

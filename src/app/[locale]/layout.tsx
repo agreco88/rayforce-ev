@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getMessages, getTranslations } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { Lexend_Deca } from "next/font/google";
@@ -43,6 +43,9 @@ export default async function LocaleLayout({
 	const { locale } = await params;
 
 	if (!hasLocale(routing.locales, locale)) notFound();
+	// Fija el idioma para el render estatico: sin esto next-intl lo lee de los
+	// headers, la ruta pasa a dinamica y la metadata se va al <body>.
+	setRequestLocale(locale);
 
 	const messages = await getMessages({ locale });
 

@@ -13,7 +13,7 @@ import { getChargerProductBySlug, getChargerProducts } from "@/lib/catalog/catal
 import { CHARGER_INSTALLATION_PRICE_USD } from "@/lib/catalog/chargers.catalog";
 import { generateLocaleMetadata, ORGANIZATION_ID, SITE } from "@/lib/generate-locale-metadata";
 import { hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/sections/contact-footer/Footer";
@@ -56,6 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ChargerDetailPage({ params }: Props) {
   const { locale, model } = await params;
+  setRequestLocale(locale);
 
   const product = getChargerProductBySlug(model);
   if (!product) return notFound();

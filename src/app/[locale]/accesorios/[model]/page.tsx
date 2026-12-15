@@ -6,7 +6,7 @@ import { cableGalleryFor } from "@/components/pages/shared/hero-with-carousel/ga
 import { getCableProductBySlug, getCableProducts } from "@/lib/catalog/catalog.helpers";
 import { generateLocaleMetadata, SITE } from "@/lib/generate-locale-metadata";
 import { hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/sections/contact-footer/Footer";
@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CableDetailPage({ params }: Props) {
   const { locale, model } = await params;
+  setRequestLocale(locale);
 
   const product = getCableProductBySlug(model);
   if (!product) return notFound();

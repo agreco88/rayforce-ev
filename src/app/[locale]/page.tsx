@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { generateLocaleMetadata } from "@/lib/generate-locale-metadata";
 import { getCableProducts } from "@/lib/catalog/catalog.helpers";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -97,6 +97,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Common.Faq" });
   // Mismas respuestas que muestra FooterFaq: pasan por `t` para que la de
   // compatibilidad reciba las marcas en `{brands}`.

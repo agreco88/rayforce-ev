@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ScrollDepthTracker } from "@/components/analytics/ScrollDepthTracker";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/sections/contact-footer/Footer";
@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** La seccion de la columna de la home, tal cual, con el titulo como h1. */
 export default async function ColumnPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "ColumnPage.breadcrumb" });
 
   // Sin cables a la venta /accesorios redirige aca: el camino lo saltea.

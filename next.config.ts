@@ -10,6 +10,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Metadata bloqueante para todos: si una ruta vuelve a ser dinamica, el
+  // title y la canonical igual salen en el <head>. Google solo acepta la
+  // canonical ahi; en el <body> la ignoraba ("Canonica declarada: ninguna").
+  htmlLimitedBots: /.*/,
+
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

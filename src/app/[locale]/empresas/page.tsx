@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { EmpresasHero } from "@/components/pages/empresas/hero/EmpresasHero";
 import { EmpresasSolutions } from "@/components/pages/empresas/EmpresasSolutions";
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EmpresasPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "EmpresasPage.Hero" });
   const tMeta = await getTranslations({ locale, namespace: "metadata.empresas" });
 
