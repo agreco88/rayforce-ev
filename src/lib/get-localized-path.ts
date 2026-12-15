@@ -12,12 +12,12 @@ export function useLocalizedPath() {
 
 	/**
 	 * Given a target locale, returns a proper localized path
-	 * (e.g. "/about" -> "/es/about", or "/about" for the default locale)
+	 * (e.g. "/about" -> "/en/about", or "/about" for the default locale)
 	 */
 	const getLocalizedPath = (targetLocale: string) => {
-		return targetLocale === routing.defaultLocale
-			? basePath
-			: `/${targetLocale}${basePath}`;
+		if (targetLocale === routing.defaultLocale) return basePath;
+		// La home en ingles es /en, no /en/: esa barra final es un redirect mas.
+		return basePath === "/" ? `/${targetLocale}` : `/${targetLocale}${basePath}`;
 	};
 
 	return { locale, basePath, getLocalizedPath };
