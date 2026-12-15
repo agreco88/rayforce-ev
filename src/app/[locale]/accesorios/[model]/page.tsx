@@ -9,6 +9,8 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
+import { isHiddenProduct } from "@/lib/catalog/hidden-products";
 import { Footer } from "@/components/sections/contact-footer/Footer";
 import { ScrollDepthTracker } from "@/components/analytics/ScrollDepthTracker";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -49,7 +51,11 @@ export default async function CableDetailPage({ params }: Props) {
   setRequestLocale(locale);
 
   const product = getCableProductBySlug(model);
-  if (!product) return notFound();
+  if (!product) {
+    // /accesorios sigue de largo a la columna mientras no haya cables a la venta.
+    if (isHiddenProduct(model)) redirect({ href: "/accesorios", locale });
+    return notFound();
+  }
 
   /* ---------------- Product Schema ---------------- */
 
