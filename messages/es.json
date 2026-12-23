@@ -41,6 +41,9 @@
     "BackToTop": {
       "cta": "Volver al inicio"
     },
+    "OutOfStock": {
+      "notice": "Sin stock por el momento. Contaremos nuevamente con unidades a partir del 15 de enero. Estamos reservando equipos para entregar luego de esa fecha. Reservas por WhatsApp al 092 041 709."
+    },
     "Breadcrumb": {
       "label": "Ruta de navegación"
     },
@@ -719,7 +722,8 @@
         "fromPrefix": "Desde",
         "taxLabel": "IVA incluido",
         "cta": {
-          "mercadopago": "Pagar con MercadoPago",
+          "reserve": "Reservar por WhatsApp",
+          "reserveMessage": "Hola! Quiero reservar la columna{withCharger, select, true { con el cargador BS20-BC-7KW} other {}}",
           "whatsapp": "Cotizar por WhatsApp",
           "whatsappMessage": "Hola! Quiero cotizar la columna con el cargador BS20-BC-7KW y la instalación"
         },
@@ -882,7 +886,7 @@
         "quoteMessage": "Hola! Quiero cotizar mi cargador {model} con instalación"
       },
       "trust": {
-        "pickup": "Entrega inmediata",
+        "pickup": "SIN STOCK",
         "shipping": "Envío gratis a todo el país"
       },
       "shipping": {

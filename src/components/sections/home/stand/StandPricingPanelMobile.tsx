@@ -3,11 +3,12 @@
 import { AnimatePresence, motion } from "motion/react";
 import { AnimateNumber } from "motion-plus/react";
 import { useTranslations } from "next-intl";
-import { CheckIcon, ExternalLink } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 
 import { cn } from "@/lib/utils";
 import { useTrack } from "@/lib/analytics";
+import { OutOfStockNotice } from "@/components/shared/OutOfStockNotice";
 import { StandOptions } from "./StandOptions";
 import { BUNDLED_CHARGER_SLUG, useStandPricing } from "./useStandPricing";
 
@@ -36,7 +37,6 @@ export function StandPricingPanelMobile({ className }: { className?: string }) {
     total,
     mobileItems,
     whatsappHref,
-    checkoutHref,
   } = pricing;
 
   return (
@@ -139,6 +139,8 @@ export function StandPricingPanelMobile({ className }: { className?: string }) {
         </div>
         <p className="mt-1 text-xs text-neutral-500">{t("taxLabel")}</p>
 
+        <OutOfStockNotice className="mt-8" />
+
         {/* Cierre del panel: CTA y footnote como un solo bloque de alto fijo.
             El alto sale de la variante más alta medida en la pantalla más
             angosta: CTA 52px + gap 20px + footnote de 4 líneas (el de
@@ -158,43 +160,28 @@ export function StandPricingPanelMobile({ className }: { className?: string }) {
               compra (eso lo dicen las opciones y el footnote): con
               "Comprar columna + cargador" el botón partía en dos líneas. */}
           <a
-            href={includeInstallation ? whatsappHref : checkoutHref}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() =>
-              includeInstallation
-                ? track.whatsappClick({
-                    source: "stand",
-                    charger: BUNDLED_CHARGER_SLUG,
-                  })
-                : track.mercadopagoClick({
-                    source: "stand",
-                    charger: includeCharger ? BUNDLED_CHARGER_SLUG : "stand",
-                    location: "mobile",
-                  })
+              track.whatsappClick({
+                source: "stand",
+                charger: includeCharger ? BUNDLED_CHARGER_SLUG : "stand",
+              })
             }
             className="flex min-h-[52px] w-full shrink-0 items-center justify-center rounded-xl bg-green-400 px-4 py-3 text-sm font-semibold text-black transition-colors hover:bg-green-300"
           >
             <AnimatePresence mode="wait">
               <motion.span
-                key={includeInstallation ? "whatsapp" : "mercadopago"}
+                key={includeInstallation ? "quote" : "reserve"}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
                 className="inline-flex items-center gap-2"
               >
-                {includeInstallation ? (
-                  <>
-                    {t("cta.whatsapp")}
-                    <FaWhatsapp size={16} />
-                  </>
-                ) : (
-                  <>
-                    {t("cta.mercadopago")}
-                    <ExternalLink size={16} />
-                  </>
-                )}
+                {t(includeInstallation ? "cta.whatsapp" : "cta.reserve")}
+                <FaWhatsapp size={16} />
               </motion.span>
             </AnimatePresence>
           </a>

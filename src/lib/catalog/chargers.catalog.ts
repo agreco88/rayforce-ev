@@ -5,6 +5,9 @@
  * bs20-ba-7kw and bs20-bc-11kw are `hidden` until stock arrives. They reuse
  * the closest sibling's product photo and have no MercadoPago links yet (with
  * "", the checkout CTA falls back to WhatsApp).
+ *
+ * Ventas pausadas hasta el 15/1 por falta de stock: ningún cargador tiene link
+ * de MercadoPago y todo cae a WhatsApp. Los links están en git.
  */
 
 import type { ChargerProduct } from "./catalog.types";
@@ -237,8 +240,8 @@ export const CHARGER_PRODUCTS: ChargerProduct[] = [
     photoImage: "/assets/images/chargers/bs20-bc-hero.jpg",
 
     theme: THEME_SKY,
-    mercadopagoUrl: "http://mpago.la/1notnYD",
-    columnMercadopagoUrl: "https://mpago.la/1Kahq3A",
+    mercadopagoUrl: "",
+    columnMercadopagoUrl: "",
     origin: ORIGIN_BESEN,
 
     specs: {
@@ -339,8 +342,8 @@ export const CHARGER_PRODUCTS: ChargerProduct[] = [
     photoImage: "/assets/images/chargers/bs20-bc-hero.jpg",
 
     theme: THEME_LIME_LIGHT,
-    mercadopagoUrl: "https://mpago.la/2C6CFZe",
-    columnMercadopagoUrl: "https://mpago.la/2ZrmSR6",
+    mercadopagoUrl: "",
+    columnMercadopagoUrl: "",
     origin: ORIGIN_BESEN,
 
     specs: {

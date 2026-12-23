@@ -127,7 +127,8 @@ export default async function ChargerDetailPage({ params }: Props) {
         valueAddedTaxIncluded: true,
       },
       itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
+      // Ventas pausadas hasta el 15/1: vuelve a InStock con el stock.
+      availability: "https://schema.org/OutOfStock",
       url,
       seller: rayforce,
       warranty: {

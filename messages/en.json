@@ -41,6 +41,9 @@
     "BackToTop": {
       "cta": "Back to top"
     },
+    "OutOfStock": {
+      "notice": "Out of stock for now. We'll have units again from January 15. We're taking reservations for delivery after that date. Reserve on WhatsApp at 092 041 709."
+    },
     "Breadcrumb": {
       "label": "Breadcrumb"
     },
@@ -719,7 +722,8 @@
         "fromPrefix": "From",
         "taxLabel": "VAT included",
         "cta": {
-          "mercadopago": "Pay with MercadoPago",
+          "reserve": "Reserve on WhatsApp",
+          "reserveMessage": "Hi! I'd like to reserve the stand{withCharger, select, true { with the BS20-BC-7KW charger} other {}}",
           "whatsapp": "Get a quote on WhatsApp",
           "whatsappMessage": "Hi! I'd like a quote for the stand with the BS20-BC-7KW charger and installation"
         },
@@ -882,7 +886,7 @@
         "quoteMessage": "Hi! I would like a quote for my {model} charger with installation"
       },
       "trust": {
-        "pickup": "Immediate delivery",
+        "pickup": "OUT OF STOCK",
         "shipping": "Free shipping nationwide"
       },
       "shipping": {

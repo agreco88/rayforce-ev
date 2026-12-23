@@ -27,8 +27,6 @@ export const STAND_PRICE = {
   theme: { accentText: "text-green-400", accentBorder: "border-green-400" },
 } as const;
 
-const COLUMN_MERCADOPAGO_URL = "https://mpago.la/2DGeJLX";
-
 const WHATSAPP_NUMBER = "59892041709";
 
 /**
@@ -134,15 +132,13 @@ export function useStandPricing() {
     }
   }
 
+  // Ventas pausadas hasta el 15/1 por falta de stock: sin MercadoPago, todo se
+  // reserva o se cotiza por WhatsApp.
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    t("cta.whatsappMessage"),
+    includeInstallation
+      ? t("cta.whatsappMessage")
+      : t("cta.reserveMessage", { withCharger: String(includeCharger) }),
   )}`;
-
-  // Con el cargador, el combo cargador + columna: la misma preferencia que
-  // abre el hero del cargador cuando se le suma la columna.
-  const checkoutHref = includeCharger
-    ? charger?.columnMercadopagoUrl || COLUMN_MERCADOPAGO_URL
-    : COLUMN_MERCADOPAGO_URL;
 
   return {
     includeCharger,
@@ -156,7 +152,6 @@ export function useStandPricing() {
     items,
     mobileItems,
     whatsappHref,
-    checkoutHref,
   };
 }
 

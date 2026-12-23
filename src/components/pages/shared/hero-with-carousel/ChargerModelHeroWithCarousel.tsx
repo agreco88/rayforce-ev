@@ -12,6 +12,7 @@ import {
   getChargerProducts,
 } from "@/lib/catalog/catalog.helpers";
 import type { CableProduct, ChargerProduct } from "@/lib/catalog/catalog.types";
+import { OutOfStockNotice } from "@/components/shared/OutOfStockNotice";
 import { HeroCta, HeroTrust } from "./HeroCheckout";
 import { galleryFor } from "./gallery-media";
 import { HeroGallery } from "./HeroGallery";
@@ -196,6 +197,7 @@ export function ChargerModelHeroWithCarousel({ product }: Props) {
               </div>
 
               <div className="flex flex-col gap-5">
+                <OutOfStockNotice />
                 {/* 50/50: la etiqueta del boton (MercadoPago o WhatsApp) y el
                     "desde" del total cambian de largo sin correr nada. Sin
                     `items-center`: el boton se estira al alto de la caja. En
