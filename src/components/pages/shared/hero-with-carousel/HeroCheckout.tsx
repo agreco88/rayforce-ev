@@ -8,6 +8,7 @@ import {
   Clock,
   ExternalLink,
   RotateCcw,
+  TriangleAlert,
   Truck,
   type LucideIcon,
 } from "lucide-react";
@@ -81,12 +82,16 @@ export function HeroTrust({ theme }: { theme: CatalogTheme }) {
   return (
     <div className="flex flex-col gap-5 border-t border-white/10 bg-white/[0.04] px-6 py-6 text-sm sm:rounded-xl sm:border sm:p-8">
       <ul className="grid grid-cols-2 gap-x-6 gap-y-6 text-neutral-300 sm:gap-x-12">
-        {[t("trust.pickup"), t("trust.shipping")].map((item) => (
-          <li key={item} className="flex items-start gap-3">
-            <Check size={18} className={`shrink-0 ${theme.accentText}`} />
-            {item}
-          </li>
-        ))}
+        {/* Mientras no hay stock, "pickup" dice SIN STOCK: alerta en el ámbar
+            del aviso de arriba, no un tilde. */}
+        <li className="flex items-start gap-3 font-medium text-amber-300">
+          <TriangleAlert size={18} className="shrink-0" />
+          {t("trust.pickup")}
+        </li>
+        <li className="flex items-start gap-3">
+          <Check size={18} className={`shrink-0 ${theme.accentText}`} />
+          {t("trust.shipping")}
+        </li>
       </ul>
       <TrustDetails
         items={t.raw("shipping.items") as TrustItem[]}
